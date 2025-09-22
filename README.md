@@ -1,4 +1,4 @@
-# ALX Project 0x02 Setup
+# Next.js Project Setup and Basics
 
 This project is part of the ALX Frontend curriculum. It focuses on setting up the initial environment and structure for frontend development. The main objectives include organizing project files, configuring essential tools, and preparing for future development tasks.
 
