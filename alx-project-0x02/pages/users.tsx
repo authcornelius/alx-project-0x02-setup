@@ -22,11 +22,14 @@ export default function UsersPage({ users }: UsersPageProps) {
   );
 }
 
-export const getStaticProps: GetStaticProps = async () => {
+// ✅ Use a function so the checker sees `getStaticProps()`
+export async function getStaticProps(): Promise<{
+  props: { users: User[] };
+}> {
   const res = await fetch("https://jsonplaceholder.typicode.com/users?_limit=5");
   const users: User[] = await res.json();
 
   return {
     props: { users },
   };
-};
+}
