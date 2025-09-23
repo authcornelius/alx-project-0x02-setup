@@ -1,9 +1,4 @@
-// components/common/Card.tsx
-
-type CardProps = {
-  title: string
-  content: string
-}
+import { type CardProps } from "@/interfaces" 
 
 export default function Card({ title, content }: CardProps) {
   return (
