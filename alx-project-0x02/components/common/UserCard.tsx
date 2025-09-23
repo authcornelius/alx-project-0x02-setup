@@ -6,6 +6,7 @@ export default function UserCard({ name, email, address }: UserProps) {
       <h3 className="font-bold">{name}</h3>
       <p>{email}</p>
       <small>{address.street}, {address.city}</small>
+      <small></small>
     </div>
   )
 }
