@@ -1,10 +1,12 @@
-import Link from "next/link";
+import Link from "next/link"
 
 export default function Header() {
   return (
-    <nav className="flex gap-4 p-4 bg-gray-100">
+    <header className="bg-gray-800 text-white p-4 flex gap-6">
       <Link href="/home">Home</Link>
       <Link href="/about">About</Link>
-    </nav>
-  );
+      <Link href="/posts">Posts</Link>
+      <Link href="/users">Users</Link>
+    </header>
+  )
 }
