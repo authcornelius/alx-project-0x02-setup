@@ -1,3 +1,8 @@
+import Card from "@/components/common/Card";
 export default function HomePage() {
-  return <h1>Home Page</h1>;
+  return (
+    <div>
+      <Card title="Welcome" content="This is my first card component." />
+    </div>
+  );
 }
