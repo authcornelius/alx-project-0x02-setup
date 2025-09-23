@@ -1,22 +1,19 @@
-import { useEffect, useState } from "react";
+// pages/posts.tsx
+import { GetStaticProps } from "next";
 import PostCard from "@/components/common/PostCard";
 import Header from "@/components/layout/Header";
+import { Post } from "@/interfaces";
 
-export default function PostsPage() {
-  const [posts, setPosts] = useState([]);
+type PostsPageProps = {
+  posts: Post[];
+};
 
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")
-      .then((res) => res.json())
-      .then((data) => setPosts(data));
-  }, []);
-
+export default function PostsPage({ posts }: PostsPageProps) {
   return (
     <div>
       <Header />
-
       <div className="p-6 grid gap-4">
-        {posts.map((post: any) => (
+        {posts.map((post) => (
           <PostCard
             key={post.id}
             title={post.title}
@@ -28,3 +25,12 @@ export default function PostsPage() {
     </div>
   );
 }
+
+export const getStaticProps: GetStaticProps = async () => {
+  const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
+  const posts: Post[] = await res.json();
+
+  return {
+    props: { posts },
+  };
+};
